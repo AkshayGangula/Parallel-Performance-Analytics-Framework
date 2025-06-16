@@ -1,0 +1,4 @@
+start,end,deviceId,contextId,greenContextId,streamId,correlationId,globalPid,bytes,copyKind,deprecatedSrcId,srcKind,dstKind,srcDeviceId,srcContextId,dstDeviceId,dstContextId,migrationCause,graphNodeId,virtualAddress
+101412102872,101412105112,1,1,,7,550106,331745773748224,4,2,,2,0,,,,,,,
+101412651091,101412653619,1,1,,7,550130,331745773748224,21552,8,,2,2,,,,,,,
+101414898751,101414901247,1,1,,7,550147,331745773748224,21552,8,,2,2,,,,,,,

@@ -1,0 +1,10 @@
+[Zoom][Rank 0] Memory Δ: +422.55 MB
+[Zoom][Rank 0] Rows: memcpy=8, kernel=63, sync=8, runtime=163
+[Zoom][Rank 1] Memory Δ: +14.42 MB
+[Zoom][Rank 1] Rows: memcpy=9, kernel=82, sync=16, runtime=212
+[Zoom][Rank 2] Memory Δ: +207.77 MB
+[Zoom][Rank 2] Rows: memcpy=7, kernel=67, sync=11, runtime=170
+[Zoom][Rank 3] Memory Δ: -10.84 MB
+[Zoom][Rank 3] Rows: memcpy=13, kernel=71, sync=12, runtime=192
+[Zoom] Total time: 227.55 seconds
+

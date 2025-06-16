@@ -1,0 +1,5 @@
+coarse_metric_time_sec,zoom_analysis_time_sec,total_framework_time_sec,For?
+127.69,427.91,766.13,Sequential
+126.28,581.88,1037.48,1 rank
+129.24,404.7,735.09,2 ranks
+116.39,495.38,633.56,4 ranks

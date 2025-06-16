@@ -1,0 +1,2 @@
+start,end,deviceId,contextId,greenContextId,streamId,correlationId,globalPid,demangledName,shortName,mangledName,launchType,cacheConfig,registersPerThread,gridX,gridY,gridZ,blockX,blockY,blockZ,staticSharedMemory,dynamicSharedMemory,localMemoryPerThread,localMemoryTotal,gridId,sharedMemoryExecuted,graphNodeId,sharedMemoryLimitConfig
+423335039032,423335055032,1,1,,7,7820907,331745773748224,20210,20173,20102,1,1,22,5200,1,1,128,1,1,0,0,0,205258752,575044,32768,,0

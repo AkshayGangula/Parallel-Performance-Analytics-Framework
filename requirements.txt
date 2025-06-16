@@ -1,0 +1,7 @@
+mpi4py
+pandas
+sqlite3  # Note: this is built-in with Python's stdlib, but included for clarity
+plotly
+matplotlib
+psutil
+seaborn
