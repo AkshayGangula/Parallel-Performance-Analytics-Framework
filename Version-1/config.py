@@ -13,11 +13,10 @@ DB_PATHS = [
 ]
 
 # ==== Binning Parameters ====
-BIN_WIDTH = 10_000_000  
+BIN_WIDTH = 10_000_000  # 0.01 seconds in nanoseconds
 
 # ==== Analysis Parameters ====
 TOP_K = 5  # Number of top bins to zoom in on based on variability
 
 # ==== Plotting Options (optional) ====
-# Set to False to disable visualization during run
-ENABLE_PLOTTING = True  
+ENABLE_PLOTTING = True  # Set to False to disable visualization during run

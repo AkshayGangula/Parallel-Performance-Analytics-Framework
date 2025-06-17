@@ -1,10 +1,16 @@
-[Zoom][Rank 0] Memory Δ: +422.55 MB
+[Zoom][Rank 0] Memory before: 637.11 MB, after: 1060.02 MB, Δ +422.91 MB
+[Zoom][Rank 1] Memory before: 1060.02 MB, after: 1074.18 MB, Δ +14.16 MB
+[Zoom][Rank 2] Memory before: 1074.18 MB, after: 1275.76 MB, Δ +201.58 MB
+[Zoom][Rank 3] Memory before: 1275.76 MB, after: 1161.70 MB, Δ -114.06 MB
+[Zoom] Total zoom-in time: 181.26 seconds.
+
+[Zoom][Rank 0] Memory Δ: +72.20 MB
 [Zoom][Rank 0] Rows: memcpy=8, kernel=63, sync=8, runtime=163
-[Zoom][Rank 1] Memory Δ: +14.42 MB
+[Zoom][Rank 1] Memory Δ: +26.41 MB
 [Zoom][Rank 1] Rows: memcpy=9, kernel=82, sync=16, runtime=212
-[Zoom][Rank 2] Memory Δ: +207.77 MB
+[Zoom][Rank 2] Memory Δ: +0.57 MB
 [Zoom][Rank 2] Rows: memcpy=7, kernel=67, sync=11, runtime=170
-[Zoom][Rank 3] Memory Δ: -10.84 MB
+[Zoom][Rank 3] Memory Δ: +6.07 MB
 [Zoom][Rank 3] Rows: memcpy=13, kernel=71, sync=12, runtime=192
-[Zoom] Total time: 227.55 seconds
+[Zoom] Total time: 396.62 seconds
 

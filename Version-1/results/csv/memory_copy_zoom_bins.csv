@@ -1,4 +1,4 @@
-bin,count_mem,sum_bytes,mean_mem_dur,std_mem_bytes,rank
+time_bin,count_mem,sum_bytes,mean_mem_dur,std_mem_bytes,rank
 10141,2,53880,2800.0,22859.34802219871,0
 13325,1,10776,2720.0,,0
 42333,5,96988,2502.4,15982.177473673606,0

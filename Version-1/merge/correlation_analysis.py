@@ -1,65 +1,57 @@
-# ==========================================
-# File: merge/correlation_analysis.py
-# ==========================================
+# merge/correlation_analysis.py
 
 import os
 import pandas as pd
-import numpy as np
 import seaborn as sns
 import matplotlib.pyplot as plt
 from config import CSV_OUTPUT_DIR, PLOT_OUTPUT_DIR
 
 def run_correlation_analysis():
     """
-    Analyze cross-metric correlations in merged zoom metrics.
-    Saves correlation matrix as CSV, heatmap, and logs top 3 correlations.
+    Load zoomed-in metrics (memory copy, stall, kernel, sync, runtime),
+    compute correlation matrix, and save plots.
     """
-    input_path = os.path.join(CSV_OUTPUT_DIR, "merged_zoom_metrics.csv")
-    if not os.path.exists(input_path):
-        print(f"[Correlation] File not found: {input_path}")
-        return
+    print("[Correlation] Loading zoom-in CSVs...")
 
-    df = pd.read_csv(input_path)
+    memcopy_df = pd.read_csv(os.path.join(CSV_OUTPUT_DIR, "memory_copy_zoom_bins.csv"))
+    stall_df = pd.read_csv(os.path.join(CSV_OUTPUT_DIR, "memory_stall_zoom_bins.csv"))
+    kernel_df = pd.read_csv(os.path.join(CSV_OUTPUT_DIR, "kernel_duration_zoom_bins.csv"))
+    sync_df = pd.read_csv(os.path.join(CSV_OUTPUT_DIR, "sync_metrics_zoom_bins.csv"))
+    runtime_df = pd.read_csv(os.path.join(CSV_OUTPUT_DIR, "runtime_api_zoom_bins.csv"))
 
-    metric_cols = [
-        'mean_mem_dur',
-        'stall_mean',
-        'mean_kernel_dur',
-        'mean_sync_dur',
-        'runtime_avg_duration'
+    # Merge on [time_bin, rank]
+    merged_df = (
+        memcopy_df
+        .merge(stall_df, on=['time_bin', 'rank'], how='inner')
+        .merge(kernel_df, on=['time_bin', 'rank'], how='inner')
+        .merge(sync_df, on=['time_bin', 'rank'], how='inner')
+        .merge(runtime_df, on=['time_bin', 'rank'], how='inner')
+    )
+
+    merged_path = os.path.join(CSV_OUTPUT_DIR, "merged_zoom_metrics.csv")
+    merged_df.to_csv(merged_path, index=False)
+
+    print("[Correlation] Computing correlation matrix...")
+
+    # Select key variability columns explicitly
+    variability_cols = [
+        'std_mem_bytes',    # from memory copy
+        'stall_std',        # from memory stall
+        'std_kernel_dur',   # from kernel
+        'std_sync_dur',     # from sync
+        'runtime_avg_duration'  # from runtime
     ]
 
-    df_corr = df[metric_cols].corr()
+    corr_matrix = merged_df[variability_cols].corr()
 
-    # Save correlation matrix as CSV
-    corr_csv_path = os.path.join(CSV_OUTPUT_DIR, "metric_correlation_matrix.csv")
-    df_corr.to_csv(corr_csv_path)
-    print(f"[Correlation] Matrix saved to {corr_csv_path}")
+    corr_csv = os.path.join(CSV_OUTPUT_DIR, "metric_correlation_matrix.csv")
+    corr_matrix.to_csv(corr_csv)
 
-    # Save heatmap
+    print("[Correlation] Plotting heatmap...")
     os.makedirs(PLOT_OUTPUT_DIR, exist_ok=True)
-    plt.figure(figsize=(6, 5))
-    sns.heatmap(df_corr, annot=True, cmap="coolwarm", fmt=".2f", square=True)
-    plt.title("Metric Correlation Matrix")
+    plt.figure(figsize=(8, 6))
+    sns.heatmap(corr_matrix, annot=True, cmap="coolwarm", fmt=".2f")
+    plt.title("Correlation Between Zoomed Metrics (Including Stall)")
     plt.tight_layout()
-    plt.savefig(os.path.join(PLOT_OUTPUT_DIR, "correlation_matrix_heatmap.png"))
+    plt.savefig(os.path.join(PLOT_OUTPUT_DIR, "metric_correlation_heatmap.png"))
     plt.close()
-    print("[Correlation] Heatmap saved.")
-
-    # Identify top 3 strongest non-self correlations
-    upper = df_corr.where(~np.tril(np.ones(df_corr.shape)).astype(bool))
-    pairs = (
-        upper.stack()
-        .reset_index()
-        .rename(columns={'level_0': 'Metric A', 'level_1': 'Metric B', 0: 'Correlation'})
-    )
-    top3 = pairs.reindex(pairs['Correlation'].abs().sort_values(ascending=False).index).head(3)
-
-    # Log top correlations
-    log_path = os.path.join("results/logs", "zoom_in_analysis_summary.txt")
-    with open(log_path, 'a') as f:
-        f.write("=== Top 3 Metric Correlations (Zoom Bins) ===\n")
-        for _, row in top3.iterrows():
-            f.write(f"{row['Metric A']} vs {row['Metric B']}: {row['Correlation']:.3f}\n")
-        f.write("\n")
-

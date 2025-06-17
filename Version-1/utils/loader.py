@@ -1,5 +1,6 @@
 # ==========================================
 # File: loader.py
+# -- MODIFIED --
 # ==========================================
 import pandas as pd
 import sqlite3
@@ -44,9 +45,27 @@ def load_trace_tables(conn):
 
 def load_single_table(db_path, table_name):
     """
-    Load a single table from SQLite file (for zoom_merge, fast loading).
+    DEPRECATED for zoom_merge due to high memory usage.
+    Load a single table from SQLite file.
     """
     conn = sqlite3.connect(db_path)
+    # This is inefficient as it loads the entire table
     df = pd.read_sql_query(f"SELECT * FROM {table_name}", conn)
+    conn.close()
+    return df
+
+def load_single_table_for_bin(db_path, table_name, bin_start_time, bin_end_time):
+    """
+    Load data for a single table from a specific time range (a single bin).
+    This is memory-efficient for the zoom-in analysis.
+    """
+    conn = sqlite3.connect(db_path)
+    # The WHERE clause is the key to fixing the MemoryError
+    query = f"""
+        SELECT *
+        FROM {table_name}
+        WHERE start >= {bin_start_time} AND start < {bin_end_time}
+    """
+    df = pd.read_sql_query(query, conn)
     conn.close()
     return df

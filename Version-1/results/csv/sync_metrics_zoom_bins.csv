@@ -1,4 +1,4 @@
-bin,count_sync,mean_sync_dur,std_sync_dur,rank
+time_bin,count_sync,mean_sync_dur,std_sync_dur,rank
 18878,3,20307617.0,35165912.42864725,0
 42333,5,4109.8,932.0931820370752,0
 10141,5,62547.4,129091.08084333326,1

@@ -1,0 +1,203 @@
+(my_mpi_env) c307-005.ls6(1033)$ ibrun -n 4 python driver.py
+TACC:  Starting up job 2345010
+TACC:  Starting parallel tasks...
+[Rank 544679] [INFO] Connecting to database for rank 1...
+[Rank 544681] [INFO] Connecting to database for rank 3...
+[Rank 544678] [INFO] Connecting to database for rank 0...
+[Rank 544680] [INFO] Connecting to database for rank 2...
+[Rank 544681] [INFO] Determining local time range...
+[Rank 544680] [INFO] Determining local time range...
+[Rank 544678] [INFO] Determining local time range...
+[Rank 544679] [INFO] Determining local time range...
+[Rank 544679] [INFO] Assigning bins to events...
+[Rank 544678] [INFO] Assigning bins to events...
+[Rank 544680] [INFO] Assigning bins to events...
+[Rank 544681] [INFO] Assigning bins to events...
+[Rank 544679] [INFO] Computing local metrics...
+[Rank 544680] [INFO] Computing local metrics...
+[Rank 544678] [INFO] Computing local metrics...
+[Rank 544681] [INFO] Computing local metrics...
+[Rank 544681] [INFO] Local coarse metrics computed in 111.31 seconds.
+[Rank 544681] [INFO] Gathering metrics at rank 0...
+[Rank 544680] [INFO] Local coarse metrics computed in 111.67 seconds.
+[Rank 544680] [INFO] Gathering metrics at rank 0...
+[Rank 544678] [INFO] Local coarse metrics computed in 115.33 seconds.
+[Rank 544678] [INFO] Gathering metrics at rank 0...
+[Rank 544679] [INFO] Local coarse metrics computed in 118.00 seconds.
+[Rank 544679] [INFO] Gathering metrics at rank 0...
+[Rank 544678] [INFO] Merging gathered metrics...
+[Rank 544678] [INFO] Merged metrics saved to results/csv/merged_metrics.csv
+[Rank 544678] [INFO] Top 5 high-variability bins selected: [18878, 10141, 42333, 13325, 19957]
+[Rank 544678] [INFO] Zoom-in analysis starting...
+/scratch/10486/yyv27/database/parallel/metrics/memory_metrics.py:17: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_memcpy['duration'] = df_memcpy['end'] - df_memcpy['start']
+/scratch/10486/yyv27/database/parallel/metrics/kernel_metrics.py:16: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_kernel['duration'] = df_kernel['end'] - df_kernel['start']
+/scratch/10486/yyv27/database/parallel/metrics/sync_metrics.py:16: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_sync['duration'] = df_sync['end'] - df_sync['start']
+/scratch/10486/yyv27/database/parallel/metrics/runtime_metrics.py:17: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_runtime['duration'] = df_runtime['end'] - df_runtime['start']
+/scratch/10486/yyv27/database/parallel/metrics/runtime_metrics.py:21: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_runtime['api_name'] = df_runtime['nameId'].map(id_to_name)
+/scratch/10486/yyv27/database/parallel/metrics/memory_metrics.py:17: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_memcpy['duration'] = df_memcpy['end'] - df_memcpy['start']
+/scratch/10486/yyv27/database/parallel/metrics/kernel_metrics.py:16: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_kernel['duration'] = df_kernel['end'] - df_kernel['start']
+/scratch/10486/yyv27/database/parallel/metrics/sync_metrics.py:16: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_sync['duration'] = df_sync['end'] - df_sync['start']
+/scratch/10486/yyv27/database/parallel/metrics/runtime_metrics.py:17: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_runtime['duration'] = df_runtime['end'] - df_runtime['start']
+/scratch/10486/yyv27/database/parallel/metrics/runtime_metrics.py:21: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_runtime['api_name'] = df_runtime['nameId'].map(id_to_name)
+/scratch/10486/yyv27/database/parallel/metrics/memory_metrics.py:17: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_memcpy['duration'] = df_memcpy['end'] - df_memcpy['start']
+/scratch/10486/yyv27/database/parallel/metrics/kernel_metrics.py:16: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_kernel['duration'] = df_kernel['end'] - df_kernel['start']
+/scratch/10486/yyv27/database/parallel/metrics/sync_metrics.py:16: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_sync['duration'] = df_sync['end'] - df_sync['start']
+/scratch/10486/yyv27/database/parallel/metrics/runtime_metrics.py:17: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_runtime['duration'] = df_runtime['end'] - df_runtime['start']
+/scratch/10486/yyv27/database/parallel/metrics/runtime_metrics.py:21: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_runtime['api_name'] = df_runtime['nameId'].map(id_to_name)
+/scratch/10486/yyv27/database/parallel/metrics/memory_metrics.py:17: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_memcpy['duration'] = df_memcpy['end'] - df_memcpy['start']
+/scratch/10486/yyv27/database/parallel/metrics/kernel_metrics.py:16: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_kernel['duration'] = df_kernel['end'] - df_kernel['start']
+/scratch/10486/yyv27/database/parallel/metrics/sync_metrics.py:16: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_sync['duration'] = df_sync['end'] - df_sync['start']
+/scratch/10486/yyv27/database/parallel/metrics/runtime_metrics.py:17: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_runtime['duration'] = df_runtime['end'] - df_runtime['start']
+/scratch/10486/yyv27/database/parallel/metrics/runtime_metrics.py:21: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_runtime['api_name'] = df_runtime['nameId'].map(id_to_name)
+[Rank 544678] [INFO] Zoom-in analysis completed in 453.33 seconds.
+[Rank 544678] [INFO] Correlation analysis starting...
+[Rank 544678] [INFO] Generating insight summary...
+[Zoom] Rank 0: Processing datasets/rank_0.sqlite
+[Zoom] Rank 1: Processing datasets/rank_1.sqlite
+[Zoom] Rank 2: Processing datasets/rank_2.sqlite
+[Zoom] Rank 3: Processing datasets/rank_3.sqlite
+[Zoom] Zoom-in completed in 453.32 seconds.
+[Zoom] Memory and timing logged to results/logs/zoom_in_analysis_log.txt
+[Correlation] Loading zoom-in CSVs...
+[Correlation] Computing correlation matrix...
+[Correlation] Plotting heatmap...
+[Insight] Generating descriptive insights...
+Traceback (most recent call last):
+  File "/scratch/10486/yyv27/miniconda3/envs/my_mpi_env/lib/python3.9/site-packages/pandas/core/indexes/base.py", line 3653, in get_loc
+    return self._engine.get_loc(casted_key)
+  File "pandas/_libs/index.pyx", line 147, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 176, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7080, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'deviceId'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/scratch/10486/yyv27/database/parallel/driver.py", line 156, in <module>
+    generate_insight_summary()
+  File "/scratch/10486/yyv27/database/parallel/analysis/insight.py", line 29, in generate_insight_summary
+    id_to_gpu_name = dict(zip(df_gpu['deviceId'], df_gpu['gpuName']))
+  File "/scratch/10486/yyv27/miniconda3/envs/my_mpi_env/lib/python3.9/site-packages/pandas/core/frame.py", line 3761, in __getitem__
+    indexer = self.columns.get_loc(key)
+  File "/scratch/10486/yyv27/miniconda3/envs/my_mpi_env/lib/python3.9/site-packages/pandas/core/indexes/base.py", line 3655, in get_loc
+    raise KeyError(key) from err
+KeyError: 'deviceId'
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+slurmstepd: error: *** STEP 2345010.2 ON c307-005 CANCELLED AT 2025-04-25T20:30:53 ***
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   PID 544681 RUNNING AT c307-005
+=   EXIT CODE: 15
+=   CLEANING UP REMAINING PROCESSES
+=   YOU CAN IGNORE THE BELOW CLEANUP MESSAGES
+===================================================================================
+YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
+This typically refers to a problem with your application.
+Please see the FAQ page for debugging suggestions
+TACC:  MPI job exited with code: 15
+TACC:  Shutdown complete. Exiting.
+(my_mpi_env) c307-005.ls6(1034)$ Connection to c307-005 closed by remote host.
+Connection to c307-005 closed.
+Cleaning up: submitted job (yes) removing job 2345010.

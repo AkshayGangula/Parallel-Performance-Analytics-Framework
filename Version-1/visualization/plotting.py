@@ -16,10 +16,10 @@ def plot_zoomed_metric_boxplots():
     sync_df = pd.read_csv("results/csv/sync_metrics_zoom_bins.csv")
     runtime_df = pd.read_csv("results/csv/runtime_api_zoom_bins.csv")
 
-    merged = memcpy_df.merge(stall_df, on=["bin", "rank"]) \
-                      .merge(kernel_df, on=["bin", "rank"]) \
-                      .merge(sync_df, on=["bin", "rank"]) \
-                      .merge(runtime_df, on=["bin", "rank"])
+    merged = memcpy_df.merge(stall_df, on=["time_bin", "rank"]) \
+                      .merge(kernel_df, on=["time_bin", "rank"]) \
+                      .merge(sync_df, on=["time_bin", "rank"]) \
+                      .merge(runtime_df, on=["time_bin", "rank"])
 
     os.makedirs(PLOT_OUTPUT_DIR, exist_ok=True)
     metric_cols = ["mean_mem_dur", "stall_mean", "mean_kernel_dur", "mean_sync_dur", "runtime_avg_duration"]
@@ -41,7 +41,7 @@ def plot_stall_vs_kernel():
 
     stall_df = pd.read_csv("results/csv/memory_stall_zoom_bins.csv")
     kernel_df = pd.read_csv("results/csv/kernel_duration_zoom_bins.csv")
-    merged = stall_df.merge(kernel_df, on=["bin", "rank"])
+    merged = stall_df.merge(kernel_df, on=["time_bin", "rank"])
 
     plt.figure(figsize=(6, 6))
     sns.scatterplot(data=merged, x="stall_mean", y="mean_kernel_dur", hue="rank", palette="tab10")
@@ -57,7 +57,7 @@ def plot_bin_variability(metric_df: pd.DataFrame, metric_col: str, title: str, f
     print(f"[Plot] Variability lineplot: {metric_col}")
 
     plt.figure(figsize=(10, 4))
-    sns.lineplot(data=metric_df, x="bin", y=metric_col)
+    sns.lineplot(data=metric_df, x="time_bin", y=metric_col)
     plt.title(title)
     plt.xlabel("Time Bin")
     plt.ylabel(metric_col)
@@ -87,7 +87,7 @@ def plot_top_bins_boxplots(merged_df: pd.DataFrame, top_bins: list, metric_col: 
     os.makedirs(PLOT_OUTPUT_DIR, exist_ok=True)
 
     for bin_id in top_bins:
-        bin_data = merged_df[merged_df["bin"] == bin_id]
+        bin_data = merged_df[merged_df["time_bin"] == bin_id]
         values = bin_data[metric_col].dropna()
 
         plt.figure(figsize=(6, 5))
@@ -101,69 +101,6 @@ def plot_top_bins_boxplots(merged_df: pd.DataFrame, top_bins: list, metric_col: 
         filename = f"{filename_prefix}_bin_{bin_id}.png"
         plt.savefig(os.path.join(PLOT_OUTPUT_DIR, filename))
         plt.close()
-
-def plot_sync_type_boxplot(sync_df, bin_id):
-    """
-    Boxplot of sync delay by syncType for a selected bin.
-    """
-    df = sync_df[sync_df['bin'] == bin_id]
-    if df.empty or 'syncType' not in df.columns:
-        return
-
-    plt.figure(figsize=(8, 5))
-    sns.boxplot(data=df, x='syncType', y='duration')
-    plt.title(f"Sync Delay by SyncType (Bin {bin_id})")
-    plt.tight_layout()
-    plt.savefig(os.path.join(PLOT_OUTPUT_DIR, f"sync_type_boxplot_bin_{bin_id}.png"))
-    plt.close()
-
-def plot_gpu_memcpy_boxplot(mem_df, bin_id):
-    """
-    Boxplot of memcpy bytes by GPU for a selected bin.
-    """
-    df = mem_df[mem_df['bin'] == bin_id]
-    if df.empty or 'gpuName' not in df.columns:
-        return
-
-    plt.figure(figsize=(8, 5))
-    sns.boxplot(data=df, x='gpuName', y='bytes')
-    plt.title(f"Memcpy Bytes by GPU (Bin {bin_id})")
-    plt.xticks(rotation=45)
-    plt.tight_layout()
-    plt.savefig(os.path.join(PLOT_OUTPUT_DIR, f"memcpy_gpu_boxplot_bin_{bin_id}.png"))
-    plt.close()
-
-def plot_kernel_duration_boxplot(kernel_df, bin_id):
-    """
-    Boxplot of kernel duration by demangled kernel name for a selected bin.
-    """
-    df = kernel_df[kernel_df['bin'] == bin_id]
-    if df.empty or 'kernelName' not in df.columns:
-        return
-
-    plt.figure(figsize=(10, 6))
-    sns.boxplot(data=df, x='kernelName', y='duration')
-    plt.xticks(rotation=45, ha='right')
-    plt.title(f"Kernel Duration by Kernel Name (Bin {bin_id})")
-    plt.tight_layout()
-    plt.savefig(os.path.join(PLOT_OUTPUT_DIR, f"kernel_boxplot_bin_{bin_id}.png"))
-    plt.close()
-
-def plot_stall_vs_kernel_boxplot(mem_df, kernel_df, bin_id):
-    """
-    Compare memory stall vs kernel duration in a selected bin.
-    """
-    mem = mem_df[mem_df['bin'] == bin_id]
-    kern = kernel_df[kernel_df['bin'] == bin_id]
-    if mem.empty or kern.empty:
-        return
-
-    plt.figure(figsize=(6, 5))
-    plt.boxplot([mem['duration'], kern['duration']], labels=['Mem Stall', 'Kernel Dur'])
-    plt.title(f"Stall vs Kernel Duration (Bin {bin_id})")
-    plt.tight_layout()
-    plt.savefig(os.path.join(PLOT_OUTPUT_DIR, f"stall_kernel_boxplot_bin_{bin_id}.png"))
-    plt.close()
 
 def visualize_all(merged_df: pd.DataFrame, top_bins: list):
     """

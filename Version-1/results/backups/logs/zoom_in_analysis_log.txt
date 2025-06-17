@@ -1,6 +1,6 @@
-[Zoom][Rank 0] Memory before: 637.11 MB, after: 1060.02 MB, Δ +422.91 MB
-[Zoom][Rank 1] Memory before: 1060.02 MB, after: 1074.18 MB, Δ +14.16 MB
-[Zoom][Rank 2] Memory before: 1074.18 MB, after: 1275.76 MB, Δ +201.58 MB
-[Zoom][Rank 3] Memory before: 1275.76 MB, after: 1161.70 MB, Δ -114.06 MB
-[Zoom] Total zoom-in time: 181.26 seconds.
+[Zoom][Rank 0] Memory before: 634.39 MB, after: 1057.20 MB, Δ +422.80 MB
+[Zoom][Rank 1] Memory before: 1057.20 MB, after: 1071.36 MB, Δ +14.16 MB
+[Zoom][Rank 2] Memory before: 1071.36 MB, after: 1272.70 MB, Δ +201.34 MB
+[Zoom][Rank 3] Memory before: 1272.70 MB, after: 1159.13 MB, Δ -113.57 MB
+[Zoom] Total zoom-in time: 453.32 seconds.
 

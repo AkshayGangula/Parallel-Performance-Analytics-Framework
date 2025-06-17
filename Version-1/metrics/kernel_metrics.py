@@ -1,22 +1,23 @@
-# ==========================================
-# File: metrics/kernel_metrics.py
-# ==========================================
+# metrics/kernel_metrics.py
+
 import pandas as pd
 
 def compute_kernel_stats(df_kernel, rank):
     """
-    Compute kernel execution stats per bin:
-    - Count of kernel launches
-    - Mean and std of kernel durations
+    Compute kernel execution statistics per time bin.
+
+    Parameters:
+        df_kernel (pd.DataFrame): DataFrame with kernel launch events, must have 'start', 'end', 'time_bin'
+
+    Returns:
+        pd.DataFrame: kernel execution metrics per bin
     """
     if 'duration' not in df_kernel.columns:
         df_kernel['duration'] = df_kernel['end'] - df_kernel['start']
 
-    assert 'bin' in df_kernel.columns, "'bin' column missing in df_kernel"
-
     kernel_stats = (
         df_kernel
-        .groupby('bin')
+        .groupby('time_bin')
         .agg(
             count_kernel=('duration', 'count'),
             mean_kernel_dur=('duration', 'mean'),
@@ -27,20 +28,13 @@ def compute_kernel_stats(df_kernel, rank):
     kernel_stats['rank'] = rank
     return kernel_stats
 
+# --- kernel_metrics.py ---
 def get_zoom_in_metrics(df_kernel, bin_list):
-    """
-    Extract zoom-in kernel event records for selected bins.
-    Ensures required fields like deviceId and demangledName are preserved.
-    """
-    if 'bin' not in df_kernel.columns and 'time_bin' in df_kernel.columns:
-        df_kernel['bin'] = df_kernel['time_bin']
-
     zoomed = df_kernel[df_kernel['bin'].isin(bin_list)].copy()
     zoomed['duration'] = zoomed['end'] - zoomed['start']
-
-    assert 'deviceId' in zoomed.columns, "deviceId missing in kernel data"
-    assert 'demangledName' in zoomed.columns, "demangledName missing in kernel data"
-
+    # Ensure demangledName is kept
     fields = ['start', 'end', 'duration', 'bin', 'deviceId', 'demangledName']
+    for field in fields:
+        if field not in zoomed.columns:
+            zoomed[field] = 'Unknown'
     return zoomed[fields]
-

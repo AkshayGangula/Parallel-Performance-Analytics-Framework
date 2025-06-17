@@ -1,4 +1,4 @@
-bin,runtime_avg_duration,runtime_call_count,rank
+time_bin,runtime_avg_duration,runtime_call_count,rank
 10141,46325.8064516129,31,0
 13325,24239.8,30,0
 18878,7620126.1875,16,0

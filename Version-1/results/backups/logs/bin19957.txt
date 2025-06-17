@@ -1,5 +1,0 @@
-Memory Stall Analysis for Bin 19957
-We performed a detailed memory stall analysis for bin 19957, using event-level Memcpy → Kernel matching. The analysis revealed no significant memory stalls occurred during this bin across all MPI ranks. Specifically, the memory copy completions and subsequent kernel launches did not exhibit measurable gaps within the bin time window. As a result, the high variability observed in bin 19957 must originate from other sources, such as kernel execution time differences, synchronization overheads, or resource contention. This finding highlights the importance of a multi-dimensional root cause analysis approach beyond just memory transfer delays.
-
-
-"Memory stall was investigated as a potential root cause of variability. However, event-level analysis revealed no significant stalls during this bin across ranks, ruling out memory transfer delays as the major contributor."

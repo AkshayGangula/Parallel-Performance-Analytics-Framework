@@ -1,19 +1,12 @@
-=== Top 3 Metric Correlations (Zoom Bins) ===
-stall_mean vs mean_kernel_dur: -0.213
-mean_mem_dur vs stall_mean: 0.023
-mean_sync_dur vs runtime_avg_duration: 0.023
-
-Top GPU by Memory Copy Bytes: NVIDIA A100-SXM4-40GB
+[Warning] deviceId missing in memory_copy_zoom_bins.csv
 [Warning] deviceId missing in memory_stall_zoom_bins.csv
-Top Kernel Function by Execution Time: 0x14830ee64a57
-Top Synchronization Type by Delay: Stream sync
-Top Runtime API by Call Count: cudaLaunchKernel
+[Warning] demangledName missing in kernel_duration_zoom_bins.csv
+[Warning] syncType missing in sync_metrics_zoom_bins.csv
+[Warning] api_name missing in runtime_api_zoom_bins.csv
 
-=== Deep Insight for Bin 10141 ===
-Corr(memcpy std, sync std): 1.000
-Corr(memcpy std, kernel std): -0.682
-Corr(sync std, kernel std): -0.494
-Top GPU by Memcpy Bytes: NVIDIA A100-SXM4-40GB
-Top Kernel by Duration: 0x14830ee61f1f
-Top Sync Type by Duration: Stream sync
+[Warning] deviceId missing in memory_copy_zoom_bins.csv
+[Warning] deviceId missing in memory_stall_zoom_bins.csv
+[Warning] demangledName missing in kernel_duration_zoom_bins.csv
+[Warning] syncType missing in sync_metrics_zoom_bins.csv
+[Warning] api_name missing in runtime_api_zoom_bins.csv
 

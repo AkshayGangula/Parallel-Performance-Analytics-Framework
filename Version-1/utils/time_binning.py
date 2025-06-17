@@ -9,18 +9,11 @@ def generate_time_bins(start_ns, end_ns, bin_width_ns):
     """
     return np.arange(start_ns, end_ns + bin_width_ns, bin_width_ns)
 
-def assign_bins(df, bin_edges, timestamp_col='start'):
+def assign_bins(df, bin_edges):
     """
-    Assign a time bin index to each event based on its timestamp.
-    Adds a new column 'bin' to df.
-    
-    Parameters:
-        df: pandas DataFrame with a timestamp column (default 'start')
-        bin_edges: array of bin edges (in ns)
-        timestamp_col: which column to use for binning (default: 'start')
+    Assign a time bin to each event based on its start timestamp.
+    Adds a new column 'time_bin' to df.
     """
-    assert timestamp_col in df.columns, f"Missing timestamp column '{timestamp_col}' in DataFrame"
     df = df.copy()
-    df['bin'] = pd.cut(df[timestamp_col], bins=bin_edges, labels=False, include_lowest=True)
+    df['time_bin'] = pd.cut(df['start'], bins=bin_edges, labels=False, include_lowest=True)
     return df
-

@@ -1,4 +1,4 @@
-bin,count_kernel,mean_kernel_dur,std_kernel_dur,rank
+time_bin,count_kernel,mean_kernel_dur,std_kernel_dur,rank
 10141,11,34690.36363636364,43234.37011978485,0
 13325,14,16896.0,31062.08691042457,0
 18878,5,10771.0,14868.267316671436,0
