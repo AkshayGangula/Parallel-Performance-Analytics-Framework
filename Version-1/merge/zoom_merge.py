@@ -60,10 +60,16 @@ def zoom_in_analysis(db_paths, top_bins, bin_edges):
             rank_sync_slices.append(load_single_table_for_bin(db_path, 'CUPTI_ACTIVITY_KIND_SYNCHRONIZATION', bin_start_time, bin_end_time))
             rank_runtime_slices.append(load_single_table_for_bin(db_path, 'CUPTI_ACTIVITY_KIND_RUNTIME', bin_start_time, bin_end_time))
 
-        memcpy_zoom = pd.concat(rank_memcpy_slices, ignore_index=True)
-        kernel_zoom = pd.concat(rank_kernel_slices, ignore_index=True)
-        sync_zoom = pd.concat(rank_sync_slices, ignore_index=True)
-        runtime_zoom = pd.concat(rank_runtime_slices, ignore_index=True)
+        # Filter out empty DataFrames before concatenation
+        rank_memcpy_slices = [df for df in rank_memcpy_slices if not df.empty]
+        rank_kernel_slices = [df for df in rank_kernel_slices if not df.empty]
+        rank_sync_slices = [df for df in rank_sync_slices if not df.empty]
+        rank_runtime_slices = [df for df in rank_runtime_slices if not df.empty]
+
+        memcpy_zoom = pd.concat(rank_memcpy_slices, ignore_index=True) if rank_memcpy_slices else pd.DataFrame()
+        kernel_zoom = pd.concat(rank_kernel_slices, ignore_index=True) if rank_kernel_slices else pd.DataFrame()
+        sync_zoom = pd.concat(rank_sync_slices, ignore_index=True) if rank_sync_slices else pd.DataFrame()
+        runtime_zoom = pd.concat(rank_runtime_slices, ignore_index=True) if rank_runtime_slices else pd.DataFrame()
         
         conn_temp = sqlite3.connect(db_path)
         strings_df = pd.read_sql_query("SELECT id, value FROM StringIds", conn_temp)
